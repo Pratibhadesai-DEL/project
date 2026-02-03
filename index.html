@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess The Number Game</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            text-align: center;
+            margin-top: 60px;
+        }
+        .game-box{
+            background: white;
+            width: 300px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        input{
+            padding: 10px;
+            width: 80%;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #aaa;
+        }
+        button{
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover{
+            background: #005bb5;
+        }
+        #result{
+            font-size: 18px;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-box">
+        <h2>🎮 Guess The Number</h2>
+        <p>1 - 10  number guess </p>
+
+        <input type="number" id="userNumber" placeholder="Enter number (1-10)">
+        <button onclick="checkNumber()">Check</button>
+
+        <p id="result"></p>
+    </div>
+
+    <script>
+        const randomNumber = Math.floor(Math.random() * 10) + 1;
+
+        function checkNumber(){
+            let userValue = document.getElementById("userNumber").value;
+
+            if(userValue == ""){
+                document.getElementById("result").innerHTML = "Please enter a number!";
+                return;
+            }
+
+            if(userValue == randomNumber){
+                document.getElementById("result").innerHTML = "🎉 Correct! You guessed it right!";
+            } else {
+                document.getElementById("result").innerHTML = "❌ Wrong guess! Try again.";
+            }
+        }
+    </script>
+
+</body>
+</html>
